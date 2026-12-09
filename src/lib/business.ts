@@ -31,6 +31,27 @@ export const business = {
 };
 
 /**
+ * Text-message quotes. Customers text photos from their own messaging app;
+ * nothing is sent or attached automatically and no SMS service is involved.
+ *
+ * SMS URI quirks: Android reads `sms:NUMBER?body=...`, iOS reads
+ * `sms:NUMBER&body=...`. The server-rendered (and fallback) link is the plain
+ * `sms:+1...` with no body, which opens a new message on every platform. After
+ * hydration, `smsHrefFor` adds the prefilled body in the form the visitor's
+ * platform understands.
+ */
+export const smsHref = `sms:${business.phoneE164}`;
+export const smsBody =
+  "Hi! I'd like a free junk removal quote. My service location is: ";
+
+export function smsHrefFor(platform: "ios" | "other"): string {
+  const body = encodeURIComponent(smsBody);
+  return platform === "ios"
+    ? `${smsHref}&body=${body}`
+    : `${smsHref}?body=${body}`;
+}
+
+/**
  * Customer reviews. Intentionally empty: no verified reviews have been
  * provided. While this list is empty, the reviews section, the /reviews page
  * and the "Reviews" navigation links are hidden. Add real reviews here

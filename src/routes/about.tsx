@@ -11,6 +11,7 @@ import { business } from "@/lib/business";
 import { images } from "@/lib/images";
 import { pageHead } from "@/lib/seo";
 import { Reveal } from "@/components/reveal";
+import { SmsLink } from "@/components/sms-link";
 import { PageHero } from "./how-it-works";
 
 export const Route = createFileRoute("/about")({
@@ -92,13 +93,10 @@ function About() {
               </p>
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm"
-              >
-                Get a Free Quote{" "}
+              <SmsLink className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm">
+                Text Us for a Free Quote{" "}
                 <ArrowRight className="h-4 w-4" strokeWidth={2.6} />
-              </Link>
+              </SmsLink>
               <a
                 href={business.phoneHref}
                 className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3.5 text-sm font-bold text-foreground transition-colors hover:bg-secondary"

@@ -2,15 +2,17 @@ import { Link } from "@tanstack/react-router";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { business, reviews } from "@/lib/business";
 import { services } from "@/lib/services";
+import { areas } from "@/lib/areas";
+import { SmsLink } from "@/components/sms-link";
 
 export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="mx-auto max-w-[1400px] px-4 py-14 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
-          <div className="md:col-span-4">
+          <div className="sm:col-span-2 lg:col-span-3">
             <Link
               to="/"
               className="flex items-center gap-2.5"
@@ -58,7 +60,7 @@ export function Footer() {
           </div>
 
           {/* Services */}
-          <div className="md:col-span-3">
+          <div className="lg:col-span-2">
             <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-foreground/50">
               Services
             </h3>
@@ -77,8 +79,36 @@ export function Footer() {
             </ul>
           </div>
 
+          {/* Service areas */}
+          <div className="lg:col-span-3">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-foreground/50">
+              Service Areas
+            </h3>
+            <ul className="mt-4 grid grid-cols-1 gap-2.5">
+              <li>
+                <Link
+                  to="/service-areas"
+                  className="text-sm font-semibold text-primary-foreground transition-colors hover:text-accent-soft"
+                >
+                  All Service Areas
+                </Link>
+              </li>
+              {areas.map((a) => (
+                <li key={a.slug}>
+                  <Link
+                    to="/service-areas/$slug"
+                    params={{ slug: a.slug }}
+                    className="text-sm text-primary-foreground/80 transition-colors hover:text-accent-soft"
+                  >
+                    {a.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Company */}
-          <div className="md:col-span-2">
+          <div className="lg:col-span-2">
             <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-foreground/50">
               Company
             </h3>
@@ -129,7 +159,7 @@ export function Footer() {
           </div>
 
           {/* Legal */}
-          <div className="md:col-span-3">
+          <div className="lg:col-span-2">
             <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-foreground/50">
               Legal
             </h3>
@@ -151,12 +181,9 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-            <Link
-              to="/contact"
-              className="btn-accent mt-5 inline-flex items-center justify-center px-4 py-2.5 text-sm"
-            >
-              Get a Free Quote
-            </Link>
+            <SmsLink className="btn-accent mt-5 inline-flex items-center justify-center px-4 py-2.5 text-sm">
+              Text Us for a Quote
+            </SmsLink>
           </div>
         </div>
 

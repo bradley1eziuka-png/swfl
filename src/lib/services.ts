@@ -64,7 +64,7 @@ export const services: Service[] = [
       },
       {
         q: "Can you remove debris from a renovation?",
-        a: "Often, yes. Describe the materials and the location when you request your free quote and we'll let you know.",
+        a: "It depends on the materials. Describe them and the location when you text us for your free quote, and we'll confirm what we can remove.",
       },
     ],
   },
@@ -90,7 +90,7 @@ export const services: Service[] = [
       },
       {
         q: "Do I need to disconnect the appliance first?",
-        a: "Please disconnect any water, gas, or electrical connections ahead of time if you can. If you're not sure, mention it when you request your quote.",
+        a: "Appliances need to be safely disconnected before removal. Tell us when you text if yours is still connected or has any special requirements, and we'll discuss it in advance.",
       },
     ],
   },
@@ -116,7 +116,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "Can you clear out an entire property?",
-        a: "Yes. We can clear a single room, a garage, or a full property. Share the details when you request your free quote.",
+        a: "Yes. We can clear a single room, a garage, or a full property. Text us details or photos for your free quote.",
       },
       {
         q: "Do I need to sort everything first?",
@@ -172,7 +172,7 @@ export const services: Service[] = [
       },
       {
         q: "Can you haul large or awkward items?",
-        a: "Often, yes. Share a description or photo details when you request your free quote and we'll confirm.",
+        a: "It depends on the item. Text us a photo for your free quote and we'll confirm whether we can remove it.",
       },
     ],
   },

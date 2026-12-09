@@ -29,10 +29,12 @@ function Privacy() {
             provide through this website.
           </p>
           <Block title="Information We Collect">
-            When you request a quote or contact us, we may collect your name,
-            phone number, email address, ZIP code or service location, and
-            details about the items or space you want cleared. We collect only
-            what we need to respond and schedule service.
+            This website has no forms. When you text, call or email us for a
+            quote, we receive what you choose to send, such as your name, phone
+            number, email address, service location, and photos or details of
+            the items or space you want cleared. Text messages are sent and
+            received through your own phone carrier and messaging app. We use
+            only what we need to respond and schedule service.
           </Block>
           <Block title="How We Use Information">
             We use the information you share to respond to quote requests,

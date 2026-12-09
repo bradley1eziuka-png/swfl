@@ -4,13 +4,14 @@ import {
   notFound,
   redirect,
 } from "@tanstack/react-router";
-import { ArrowRight, Phone, Check, HelpCircle } from "lucide-react";
+import { ArrowRight, Phone, Check, HelpCircle, MapPin } from "lucide-react";
 import { business } from "@/lib/business";
+import { areas } from "@/lib/areas";
 import { services } from "@/lib/services";
 import { serviceImages } from "@/lib/images";
 import { pageHead } from "@/lib/seo";
 import { Reveal } from "@/components/reveal";
-import { EstimateForm } from "@/components/estimate-form";
+import { PhotoQuoteSection, SmsLink } from "@/components/sms-link";
 
 export const Route = createFileRoute("/services/$slug")({
   head: ({ params }) => {
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/services/$slug")({
     }
     return pageHead({
       title: `${service.title} in Naples, FL | ${business.name}`,
-      description: `${service.short} Serving Naples and Southwest Florida. Free quotes from ${business.name}.`,
+      description: `${service.short} Serving Naples and Southwest Florida. Text a photo for a free quote from ${business.name}.`,
       path: `/services/${service.slug}`,
       image: serviceImages[service.slug].src,
     });
@@ -86,13 +87,10 @@ function ServiceDetail() {
               {service.short}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href="#service-estimate"
-                className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm"
-              >
-                Get a Free Quote{" "}
+              <SmsLink className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm">
+                Text Us a Photo{" "}
                 <ArrowRight className="h-4 w-4" strokeWidth={2.6} />
-              </a>
+              </SmsLink>
               <a
                 href={business.phoneHref}
                 className="inline-flex items-center gap-2 rounded-xl border border-primary-foreground/30 bg-primary-foreground/10 px-6 py-3.5 text-sm font-bold backdrop-blur transition-colors hover:bg-primary-foreground/20"
@@ -200,23 +198,31 @@ function ServiceDetail() {
         </div>
       </section>
 
-      {/* Estimate CTA */}
-      <section className="bg-background py-16 lg:py-24" id="service-estimate">
-        <div className="mx-auto max-w-xl px-4 lg:px-8">
-          <Reveal className="text-center">
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
-              Request a Quote
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-              Ready to get started?
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Tell us what needs to go and we'll help you take the next step.
-            </p>
-          </Reveal>
-          <Reveal delay={120} className="mt-8">
-            <EstimateForm defaultWhat={service.title} />
-          </Reveal>
+      <PhotoQuoteSection
+        title={`Text Us a Photo for ${service.title}`}
+        text="Send photos of what you need removed and your service location. We'll discuss pricing and arrange a convenient pickup time."
+      />
+
+      {/* Where we offer this service */}
+      <section className="bg-background py-12 lg:py-16">
+        <div className="mx-auto max-w-[1400px] px-4 text-center lg:px-8">
+          <h2 className="font-display text-2xl font-bold text-foreground sm:text-3xl">
+            {service.title} Across Southwest Florida
+          </h2>
+          <ul className="mt-6 flex flex-wrap justify-center gap-2.5">
+            {areas.map((a) => (
+              <li key={a.slug}>
+                <Link
+                  to="/service-areas/$slug"
+                  params={{ slug: a.slug }}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+                >
+                  <MapPin className="h-3.5 w-3.5" strokeWidth={2.4} />
+                  {a.name}, {business.state}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

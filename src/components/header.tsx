@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { business, reviews } from "@/lib/business";
+import { areas } from "@/lib/areas";
+import { SmsLink } from "@/components/sms-link";
 import { services } from "@/lib/services";
 
 const navItems = [
@@ -16,6 +18,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [areasOpen, setAreasOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -63,6 +66,7 @@ export function Header() {
             open={servicesOpen}
             onOpenChange={setServicesOpen}
           />
+          <AreasDropdown open={areasOpen} onOpenChange={setAreasOpen} />
           {navItems.map((item) => (
             <Link
               key={item.to}
@@ -84,12 +88,9 @@ export function Header() {
             <Phone className="h-4 w-4 text-accent" strokeWidth={2.4} />
             <span>{business.phone}</span>
           </a>
-          <Link
-            to="/contact"
-            className="btn-accent inline-flex items-center justify-center px-4 py-2.5 text-sm"
-          >
-            Get a Free Quote
-          </Link>
+          <SmsLink className="btn-accent inline-flex items-center justify-center px-4 py-2.5 text-sm">
+            Text Us for a Quote
+          </SmsLink>
         </div>
 
         {/* Mobile: call + menu */}
@@ -165,6 +166,30 @@ export function Header() {
                 ))}
               </div>
               <div className="h-px bg-border" />
+              <p className="px-1 pb-2 pt-4 text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                Service Areas
+              </p>
+              <div className="grid grid-cols-1 gap-1 pb-4">
+                <Link
+                  to="/service-areas"
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+                >
+                  All Service Areas
+                </Link>
+                {areas.map((a) => (
+                  <Link
+                    key={a.slug}
+                    to="/service-areas/$slug"
+                    params={{ slug: a.slug }}
+                    onClick={() => setOpen(false)}
+                    className="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+                  >
+                    {a.name}
+                  </Link>
+                ))}
+              </div>
+              <div className="h-px bg-border" />
               <div className="grid grid-cols-1 gap-1 pt-4">
                 {navItems.map((item) => (
                   <Link
@@ -186,13 +211,12 @@ export function Header() {
                 <Phone className="h-4 w-4 text-accent" strokeWidth={2.4} />
                 {business.phone}
               </a>
-              <Link
-                to="/contact"
+              <SmsLink
                 onClick={() => setOpen(false)}
                 className="btn-accent flex items-center justify-center px-4 py-3 text-sm"
               >
-                Get a Free Quote
-              </Link>
+                Text Us for a Quote
+              </SmsLink>
             </div>
           </div>
         </div>
@@ -245,6 +269,64 @@ function ServicesDropdown({
                 <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">
                   {s.short}
                 </p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AreasDropdown({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (v: boolean) => void;
+}) {
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => onOpenChange(true)}
+      onMouseLeave={() => onOpenChange(false)}
+      onFocus={() => onOpenChange(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+          onOpenChange(false);
+      }}
+    >
+      <Link
+        to="/service-areas"
+        className="flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+        activeProps={{ className: "text-foreground" }}
+      >
+        Service Areas
+        <ChevronDown
+          className={[
+            "h-3.5 w-3.5 transition-transform",
+            open ? "rotate-180" : "",
+          ].join(" ")}
+          strokeWidth={2.4}
+        />
+      </Link>
+      {open && (
+        <div className="absolute left-1/2 top-full z-50 w-60 -translate-x-1/2 pt-2">
+          <div className="grid gap-0.5 rounded-2xl border border-border bg-popover p-2.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.30)]">
+            <Link
+              to="/service-areas"
+              className="rounded-xl px-3 py-2 text-sm font-semibold text-accent transition-colors hover:bg-secondary"
+            >
+              All Service Areas
+            </Link>
+            {areas.map((a) => (
+              <Link
+                key={a.slug}
+                to="/service-areas/$slug"
+                params={{ slug: a.slug }}
+                className="rounded-xl px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+              >
+                {a.name}
               </Link>
             ))}
           </div>

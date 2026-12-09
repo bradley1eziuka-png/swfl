@@ -1,5 +1,6 @@
 type VibeErrorOptions = {
-  mechanism?: "manual" | "onerror" | "unhandledrejection" | "react_error_boundary";
+  mechanism?:
+    "manual" | "onerror" | "unhandledrejection" | "react_error_boundary";
   handled?: boolean;
   severity?: "error" | "warning" | "info";
 };
@@ -23,7 +24,10 @@ declare global {
   }
 }
 
-export function reportVibeError(error: unknown, context: Record<string, unknown> = {}) {
+export function reportVibeError(
+  error: unknown,
+  context: Record<string, unknown> = {},
+) {
   if (typeof window === "undefined") return;
   window.__vibeEvents?.captureException?.(
     error,

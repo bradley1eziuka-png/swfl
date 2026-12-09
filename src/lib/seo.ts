@@ -12,6 +12,7 @@
 //   VITE_ENABLE_INDEXING=true
 import { business } from "./business";
 import { services } from "./services";
+import { indexableAreaPaths } from "./areas";
 
 const rawSiteUrl =
   (import.meta.env["VITE_SITE_URL"] as string | undefined) ?? "";
@@ -31,6 +32,8 @@ export const sitemapPaths = [
   "/",
   "/services",
   ...services.map((s) => `/services/${s.slug}`),
+  "/service-areas",
+  ...indexableAreaPaths,
   "/how-it-works",
   "/about",
   "/gallery",
@@ -44,6 +47,8 @@ interface PageHeadInput {
   description: string;
   path: string;
   image?: string;
+  /** Keep out of search results (`noindex, follow`) even in production. */
+  noindex?: boolean;
 }
 
 /** Title, description, Open Graph, Twitter and canonical tags for one page. */
@@ -52,6 +57,7 @@ export function pageHead({
   description,
   path,
   image = OG_IMAGE_PATH,
+  noindex = false,
 }: PageHeadInput) {
   const img = absoluteUrl(image);
   return {
@@ -64,9 +70,20 @@ export function pageHead({
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       { name: "twitter:image", content: img },
-      ...(siteUrl ? [{ property: "og:url", content: absoluteUrl(path) }] : []),
+      ...(siteUrl && !noindex
+        ? [{ property: "og:url", content: absoluteUrl(path) }]
+        : []),
+      // Overrides the site-wide robots tag from the root route. Previews stay
+      // fully blocked (`noindex, nofollow`) because indexing is off there.
+      ...(noindex && indexingEnabled
+        ? [{ name: "robots", content: "noindex, follow" }]
+        : []),
     ],
-    links: siteUrl ? [{ rel: "canonical", href: absoluteUrl(path) }] : [],
+    // Pages held back from indexing also omit their canonical tag.
+    links:
+      siteUrl && !noindex
+        ? [{ rel: "canonical", href: absoluteUrl(path) }]
+        : [],
   };
 }
 

@@ -43,7 +43,7 @@ function Terms() {
           </Block>
           <Block title="Website Use">
             You agree to provide accurate information when requesting a quote
-            and not to misuse this site or its forms.
+            and not to misuse this site.
           </Block>
           <Block title="Contact">
             Questions? Call us at{" "}

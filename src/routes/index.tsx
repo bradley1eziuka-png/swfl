@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Phone,
   ArrowRight,
+  MessageSquareText,
   ShieldCheck,
   ClipboardCheck,
   MapPin,
@@ -10,10 +11,15 @@ import {
   Quote,
 } from "lucide-react";
 import { business, reviews } from "@/lib/business";
+import { areas } from "@/lib/areas";
 import { services } from "@/lib/services";
 import { images, serviceImages } from "@/lib/images";
 import { pageHead } from "@/lib/seo";
-import { EstimateForm } from "@/components/estimate-form";
+import {
+  PhotoQuoteCard,
+  PhotoQuoteSection,
+  SmsLink,
+} from "@/components/sms-link";
 import { Reveal } from "@/components/reveal";
 import { BeforeAfter } from "@/components/before-after";
 import { WorkVideo } from "@/components/video-section";
@@ -21,9 +27,9 @@ import { WorkVideo } from "@/components/video-section";
 export const Route = createFileRoute("/")({
   head: () => {
     const h = pageHead({
-      title: `Junk Removal Naples, FL | ${business.name}`,
+      title: `Same-Day Junk Removal Naples, FL | ${business.name}`,
       description:
-        "Need junk removal in Naples, FL? SWFL Service Solutions offers furniture removal, appliance hauling, debris removal and property cleanouts. Get a free quote.",
+        "Need junk removed in Naples, FL? SWFL Service Solutions offers junk hauling, appliance removal and property cleanouts. Text a photo for a free quote.",
       path: "/",
     });
     return {
@@ -48,7 +54,7 @@ const heroTrust = [
   "Licensed & Insured",
   "Locally Owned",
   "Free Quotes",
-  "Flexible Scheduling",
+  "Same-Day Service Available",
 ];
 
 const trustStrip = [
@@ -69,26 +75,26 @@ const trustStrip = [
   },
   {
     icon: CalendarClock,
-    title: "Flexible Scheduling",
-    text: "Pickup times that work for you.",
+    title: "Same-Day Service Available",
+    text: "Subject to availability. Text to check.",
   },
 ];
 
 const steps = [
   {
     n: "01",
-    title: "Get a Free Quote",
-    text: "Tell us what you need removed, and we'll provide a free estimate based on your project.",
+    title: "Text Us a Photo",
+    text: "Send us photos of the items you need removed along with your service location.",
   },
   {
     n: "02",
-    title: "Schedule Your Pickup",
-    text: "Choose a convenient time for us to handle your junk removal.",
+    title: "Get a Free Quote",
+    text: "We'll discuss your removal needs, pricing, and pickup availability.",
   },
   {
     n: "03",
     title: "We Haul It Away",
-    text: "We handle the lifting, loading, and removal, leaving you with a cleaner space.",
+    text: "We handle the lifting, loading, and removal so you can enjoy a cleaner space.",
   },
 ];
 
@@ -132,7 +138,7 @@ function Index() {
       <ServiceAreas />
       <FAQSection />
       <FinalCTA />
-      <ContactSection />
+      <PhotoQuoteSection id="text-quote" />
     </div>
   );
 }
@@ -169,29 +175,26 @@ function Hero() {
           </Reveal>
           <Reveal delay={80}>
             <h1 className="mt-5 max-w-[17ch] text-balance font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-primary-foreground sm:max-w-[20ch] sm:text-5xl lg:max-w-[16ch] lg:text-[3.4rem] xl:max-w-[17ch] xl:text-[3.7rem]">
-              Professional Junk Removal &amp; Hauling in Naples, FL
+              Same-Day Junk Removal &amp; Hauling in Naples, FL
             </h1>
             <p className="mt-4 font-display text-xl font-medium text-accent-soft sm:text-2xl">
-              Reliable Service. Honest Pricing.
+              Fast Removal. Honest Pricing.
             </p>
           </Reveal>
           <Reveal delay={160}>
             <p className="mt-4 max-w-[34rem] text-base leading-[1.7] text-primary-foreground/85">
               {business.name} provides professional junk removal, debris
               hauling, and property cleanouts throughout Naples and Southwest
-              Florida. Locally owned, licensed, and insured, we make getting rid
-              of unwanted items simple and affordable.
+              Florida. Simply text us a photo for a free quote and ask about
+              same-day pickup availability.
             </p>
           </Reveal>
           <Reveal delay={200}>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href="#estimate"
-                className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm"
-              >
-                Get a Free Quote{" "}
-                <ArrowRight className="h-4 w-4" strokeWidth={2.6} />
-              </a>
+              <SmsLink className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm">
+                <MessageSquareText className="h-4 w-4" strokeWidth={2.6} /> Text
+                Us a Photo
+              </SmsLink>
               <a
                 href={business.phoneHref}
                 className="inline-flex items-center gap-2 rounded-xl border border-primary-foreground/40 px-6 py-3.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
@@ -217,19 +220,15 @@ function Hero() {
                 </li>
               ))}
             </ul>
+            <p className="mt-3 text-xs text-primary-foreground/60">
+              Same-day service is subject to availability.
+            </p>
           </Reveal>
         </div>
 
-        <div
-          className="lg:col-span-6 xl:col-span-5 xl:col-start-8"
-          id="estimate"
-        >
+        <div className="lg:col-span-6 xl:col-span-5 xl:col-start-8">
           <Reveal delay={120}>
-            <EstimateForm
-              variant="hero"
-              title="Request Your Free Junk Removal Quote"
-              subtitle="Tell us what you need removed, and we'll provide a free, no-obligation estimate."
-            />
+            <PhotoQuoteCard />
           </Reveal>
         </div>
       </div>
@@ -341,7 +340,7 @@ function HowItWorks() {
             Our Process
           </span>
           <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-            Junk Removal Made Simple
+            Junk Removal in Three Easy Steps
           </h2>
         </Reveal>
         <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -362,13 +361,10 @@ function HowItWorks() {
           ))}
         </div>
         <Reveal className="mt-10 text-center">
-          <a
-            href="#estimate"
-            className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm"
-          >
-            Get a Free Quote{" "}
-            <ArrowRight className="h-4 w-4" strokeWidth={2.6} />
-          </a>
+          <SmsLink className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm">
+            <MessageSquareText className="h-4 w-4" strokeWidth={2.6} /> Text Us
+            for a Free Quote
+          </SmsLink>
         </Reveal>
       </div>
     </section>
@@ -483,13 +479,10 @@ function WhyChooseUs() {
             ))}
           </ul>
           <div className="mt-7">
-            <a
-              href="#estimate"
-              className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm"
-            >
-              Get a Free Quote{" "}
-              <ArrowRight className="h-4 w-4" strokeWidth={2.6} />
-            </a>
+            <SmsLink className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm">
+              <MessageSquareText className="h-4 w-4" strokeWidth={2.6} /> Text
+              Us for a Free Quote
+            </SmsLink>
           </div>
         </Reveal>
       </div>
@@ -557,21 +550,32 @@ function ServiceAreas() {
             surrounding Southwest Florida communities.
           </p>
           <ul className="mt-7 flex flex-wrap justify-center gap-2.5">
-            {business.serviceAreas.map((c, i) => (
-              <li
-                key={c}
-                className={[
-                  "inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold",
-                  i === 0
-                    ? "border-accent bg-accent text-accent-foreground"
-                    : "border-border bg-card text-foreground",
-                ].join(" ")}
-              >
-                <MapPin className="h-3.5 w-3.5" strokeWidth={2.4} />
-                {c}, {business.state}
+            {areas.map((a, i) => (
+              <li key={a.slug}>
+                <Link
+                  to="/service-areas/$slug"
+                  params={{ slug: a.slug }}
+                  className={[
+                    "inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
+                    i === 0
+                      ? "border-accent bg-accent text-accent-foreground hover:bg-brand-dark"
+                      : "border-border bg-card text-foreground hover:border-accent hover:text-accent",
+                  ].join(" ")}
+                >
+                  <MapPin className="h-3.5 w-3.5" strokeWidth={2.4} />
+                  {a.name}, {business.state}
+                </Link>
               </li>
             ))}
           </ul>
+          <p className="mt-5 text-sm">
+            <Link
+              to="/service-areas"
+              className="font-semibold text-accent hover:underline"
+            >
+              View all service areas
+            </Link>
+          </p>
         </Reveal>
       </div>
     </section>
@@ -593,7 +597,7 @@ const faqs = [
   },
   {
     q: "Do I need to move my junk outside?",
-    a: "Let us know where your items are located when requesting a quote. We can discuss access and removal requirements so you're prepared for your scheduled pickup.",
+    a: "Let us know where your items are located when you text us for a quote. We can discuss access and removal requirements so you're prepared for your scheduled pickup.",
   },
   {
     q: "Do you remove old furniture and appliances?",
@@ -613,7 +617,19 @@ const faqs = [
   },
   {
     q: "How do I schedule junk removal?",
-    a: `Call ${business.phone} or submit a free quote request through our website. Tell us what you need removed, and we'll help arrange your pickup.`,
+    a: `Text us photos of what you need removed and your service location at ${business.phone}, or call that number. We'll discuss pricing and arrange a convenient pickup time.`,
+  },
+  {
+    q: "Do you offer same-day junk removal in Naples?",
+    a: "Yes, SWFL Service Solutions offers same-day junk removal in Naples and surrounding Southwest Florida communities when scheduling and availability permit. Text us a photo of what you need removed to check availability.",
+  },
+  {
+    q: "How do I get a junk removal quote?",
+    a: `Simply text photos of the items you need removed to ${business.phone}, along with your service location. We'll discuss your removal needs and provide a free quote.`,
+  },
+  {
+    q: "Can I call instead of texting?",
+    a: `Absolutely. Call ${business.phone} to discuss your junk removal needs and pickup availability.`,
   },
 ];
 
@@ -661,16 +677,14 @@ function FinalCTA() {
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-primary-foreground/85">
             From a single bulky item to a full property cleanout, we're ready to
-            help. Request your free junk removal quote today.
+            help. Text us a photo for a free quote and ask about same-day pickup
+            availability.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a
-              href="#estimate"
-              className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm"
-            >
-              Get a Free Quote{" "}
-              <ArrowRight className="h-4 w-4" strokeWidth={2.6} />
-            </a>
+            <SmsLink className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm">
+              <MessageSquareText className="h-4 w-4" strokeWidth={2.6} /> Text
+              Us a Photo
+            </SmsLink>
             <a
               href={business.phoneHref}
               className="inline-flex items-center gap-2 rounded-xl border border-primary-foreground/30 bg-primary-foreground/10 px-6 py-3.5 text-sm font-bold text-primary-foreground backdrop-blur transition-colors hover:bg-primary-foreground/20"
@@ -680,56 +694,6 @@ function FinalCTA() {
             </a>
           </div>
         </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function ContactSection() {
-  return (
-    <section className="bg-background py-16 lg:py-24" id="contact-estimate">
-      <div className="mx-auto max-w-[1400px] px-4 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
-              Contact Us
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-              Get Your Free Junk Removal Quote
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              Tell us what you need removed. We'll discuss your project, provide
-              an estimate, and arrange a convenient pickup time.
-            </p>
-            <div className="mt-6 space-y-3">
-              <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-4">
-                <span className="grid h-10 w-10 place-items-center rounded-lg bg-accent/10 text-accent">
-                  <Phone className="h-5 w-5" strokeWidth={2.2} />
-                </span>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                    Call Us
-                  </p>
-                  <a
-                    href={business.phoneHref}
-                    className="text-base font-bold text-foreground hover:text-accent"
-                  >
-                    {business.phone}
-                  </a>
-                </div>
-              </div>
-              <p className="px-1 text-xs leading-relaxed text-muted-foreground">
-                Serving Naples and surrounding Southwest Florida communities.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={120}>
-            <EstimateForm
-              title="Request a Free Quote"
-              subtitle="Share a few details about your removal project."
-            />
-          </Reveal>
-        </div>
       </div>
     </section>
   );
