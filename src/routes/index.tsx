@@ -17,6 +17,7 @@ import { images, serviceImages } from "@/lib/images";
 import { pageHead } from "@/lib/seo";
 import { PhotoQuoteCard, SmsLink } from "@/components/sms-link";
 import { Reveal } from "@/components/reveal";
+import { GoogleReviewsSection, HeroRating } from "@/components/google-reviews";
 import { ContactSection } from "@/components/contact-section";
 import { BeforeAfter } from "@/components/before-after";
 import { WorkVideo } from "@/components/video-section";
@@ -130,6 +131,7 @@ function Index() {
       <ServicesSection />
       <HowItWorks />
       <GallerySection />
+      <GoogleReviewsSection />
       <WhyChooseUs />
       <ReviewsSection />
       <ServiceAreas />
@@ -159,7 +161,7 @@ function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-primary/50 via-transparent to-transparent" />
       </div>
 
-      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 px-4 py-10 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-14">
+      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 px-4 py-10 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-10">
         <div className="lg:col-span-6 xl:col-span-6">
           <Reveal>
             <span className="inline-flex items-center gap-2.5 rounded-full border border-primary-foreground/25 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-foreground/90">
@@ -217,6 +219,7 @@ function Hero() {
                 </li>
               ))}
             </ul>
+            <HeroRating />
             <p className="mt-3 text-xs text-primary-foreground/60">
               Same-day service is subject to availability.
             </p>

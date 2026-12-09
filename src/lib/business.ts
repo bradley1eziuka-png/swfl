@@ -77,3 +77,37 @@ export const formEndpoint: string =
 export function phoneDisplay() {
   return business.phone;
 }
+
+/**
+ * Google reviews shown on the homepage (rating badge in the hero and the
+ * "What Our Customers Say" section). Add new reviews to `items` and the
+ * average and count update everywhere. `text` is optional: a star-only
+ * review is displayed with name and stars only.
+ *
+ * Do not add Review/AggregateRating structured data for these (self-serving
+ * markup is not eligible for rich results). `profileUrl` is left empty until
+ * the correct Google Business Profile URL is supplied; the section only links
+ * to it when it is set.
+ */
+export interface GoogleReview {
+  author: string;
+  rating: 1 | 2 | 3 | 4 | 5;
+  text?: string;
+}
+export const googleReviews = {
+  profileUrl: "",
+  items: [
+    {
+      author: "Tanya Capello",
+      rating: 5,
+      text: "Yes, Giovani and his crew are exceptional! They were very careful with fragile pieces and strong for heavy lifting. They were polite and incredibly conscientious, which is hard to find these days.",
+    },
+    { author: "Andrew Louis", rating: 5 },
+  ] as GoogleReview[],
+};
+export const googleRating = {
+  count: googleReviews.items.length,
+  average:
+    googleReviews.items.reduce((sum, r) => sum + r.rating, 0) /
+    googleReviews.items.length,
+};
