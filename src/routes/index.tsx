@@ -15,12 +15,9 @@ import { areas } from "@/lib/areas";
 import { services } from "@/lib/services";
 import { images, serviceImages } from "@/lib/images";
 import { pageHead } from "@/lib/seo";
-import {
-  PhotoQuoteCard,
-  PhotoQuoteSection,
-  SmsLink,
-} from "@/components/sms-link";
+import { PhotoQuoteCard, SmsLink } from "@/components/sms-link";
 import { Reveal } from "@/components/reveal";
+import { ContactSection } from "@/components/contact-section";
 import { BeforeAfter } from "@/components/before-after";
 import { WorkVideo } from "@/components/video-section";
 
@@ -138,7 +135,7 @@ function Index() {
       <ServiceAreas />
       <FAQSection />
       <FinalCTA />
-      <PhotoQuoteSection id="text-quote" />
+      <ContactSection id="contact" />
     </div>
   );
 }
