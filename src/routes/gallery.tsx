@@ -11,7 +11,7 @@ export const Route = createFileRoute("/gallery")({
   head: () =>
     pageHead({
       title: `Project Gallery | ${business.name} Junk Removal`,
-      description: `See real junk removal, debris removal, appliance removal and cleanout projects completed by ${business.name} in Southwest Florida.`,
+      description: `Browse junk removal, debris removal, appliance removal and cleanout projects completed by ${business.name} in Southwest Florida.`,
       path: "/gallery",
       image: images.debrisBefore.src,
     }),
@@ -32,7 +32,7 @@ function Gallery() {
       <PageHero
         eyebrow="Our Work"
         title="From Cluttered to Clear"
-        text={`Real projects completed by ${business.name}.`}
+        text={`Junk removal and cleanout projects completed by ${business.name}.`}
       />
       <section className="bg-background py-16 lg:py-24">
         <div className="mx-auto max-w-[1400px] space-y-12 px-4 lg:px-8">
@@ -103,8 +103,7 @@ function Gallery() {
               See Our Work in Action
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Take a look at real junk removal and cleanout projects completed
-              by {business.name}.
+              Watch junk removal and cleanout work completed by {business.name}.
             </p>
           </Reveal>
           <Reveal delay={100} className="mt-8">

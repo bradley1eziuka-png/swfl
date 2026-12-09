@@ -384,11 +384,11 @@ function GallerySection() {
             Our Work
           </span>
           <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-            Real Junk Removal Results
+            Before &amp; After Results
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             See the difference professional junk removal can make. Explore a
-            real debris removal project completed by {business.name}.
+            debris removal project completed by {business.name}.
           </p>
         </Reveal>
 
@@ -408,7 +408,7 @@ function GallerySection() {
               See Our Team in Action
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Watch {business.name} tackle a real cleanout project in Southwest
+              Watch {business.name} tackle a cleanout project in Southwest
               Florida.
             </p>
             <Link
