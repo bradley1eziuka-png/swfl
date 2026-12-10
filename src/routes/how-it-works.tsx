@@ -63,9 +63,9 @@ function HowItWorks() {
                       {s.n}
                     </span>
                   </div>
-                  <h3 className="mt-5 font-display text-xl font-bold text-foreground">
+                  <h2 className="mt-5 font-display text-xl font-bold text-foreground">
                     {s.title}
-                  </h3>
+                  </h2>
                   <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
                     {s.text}
                   </p>
@@ -74,16 +74,16 @@ function HowItWorks() {
             ))}
           </div>
           <Reveal className="mt-12 rounded-2xl bg-primary p-8 text-center text-primary-foreground lg:p-12">
-            <h3 className="font-display text-2xl font-bold sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold sm:text-3xl">
               Ready to get started?
-            </h3>
+            </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-primary-foreground/80">
               Text us a photo today and take the first step toward a
               clutter-free space.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <SmsLink className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm">
-                Text Us for a Free Quote{" "}
+                Text Us a Photo for a Free Quote{" "}
                 <ArrowRight className="h-4 w-4" strokeWidth={2.6} />
               </SmsLink>
             </div>

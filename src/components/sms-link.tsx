@@ -45,7 +45,7 @@ const steps = [
     title: "Send Us a Text",
     text: (
       <>
-        Send your photos and service location to{" "}
+        Send photos, your service location and any access or scheduling needs to{" "}
         <span className="whitespace-nowrap">{business.phone}</span>.
       </>
     ),
@@ -97,14 +97,14 @@ export function PhotoQuoteCard({
       </ol>
 
       <SmsLink className="btn-accent mt-7 flex w-full items-center justify-center gap-2 px-6 py-4 text-sm">
-        <MessageSquareText className="h-4 w-4" strokeWidth={2.6} /> Text Us for
-        a Free Quote
+        <MessageSquareText className="h-4 w-4" strokeWidth={2.6} /> Text Us a
+        Photo for a Free Quote
       </SmsLink>
       <p className="mt-3 text-center text-xs font-medium text-muted-foreground">
         Free quotes • Same-day service when available
       </p>
       <p className="mt-3 border-t border-border pt-3 text-center text-sm text-muted-foreground">
-        No texting app? Call or text{" "}
+        Prefer to call?{" "}
         <a
           href={business.phoneHref}
           className="inline-flex items-center gap-1 font-bold text-foreground hover:text-accent"
@@ -119,7 +119,7 @@ export function PhotoQuoteCard({
 
 /** Standard text + call button pair used in page sections. */
 export function QuoteButtons({
-  label = "Text Us for a Free Quote",
+  label = "Text Us a Photo for a Free Quote",
   dark = true,
 }: {
   label?: string;
@@ -177,16 +177,7 @@ export function PhotoQuoteSection({
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             {text}
           </p>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Same-day service is available when scheduling permits. Text{" "}
-            <a
-              href={business.phoneHref}
-              className="font-bold text-foreground hover:text-accent"
-            >
-              {business.phone}
-            </a>{" "}
-            to check availability.
-          </p>
+
           <a
             href={business.phoneHref}
             className="mt-6 inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3.5 text-sm font-bold text-foreground transition-colors hover:bg-secondary"

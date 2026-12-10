@@ -150,8 +150,8 @@ function AreaPage() {
               Services in {area.name}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Most requested here, with the rest of our services available on
-              request.
+              Services that fit the situations above. All six of our services
+              are available in {area.name}.
             </p>
           </Reveal>
           <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -169,7 +169,8 @@ function AreaPage() {
                     {s.card}
                   </p>
                   <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent">
-                    Learn more <ArrowRight className="h-3.5 w-3.5" />
+                    Learn more<span className="sr-only"> about {s.title}</span>{" "}
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </Link>
               </li>

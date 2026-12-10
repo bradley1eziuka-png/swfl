@@ -44,7 +44,7 @@ export const images = {
     src: `${P}/debris-pile-wood-doors-before-removal.webp`,
     width: 1012,
     height: 1298,
-    alt: "Wood and household debris before removal",
+    alt: "Pile of wood boards, cabinet doors and bagged debris before removal",
     position: "50% 60%",
   },
   debrisAfter: {
@@ -57,7 +57,7 @@ export const images = {
     src: `${P}/appliance-removal-fridge-washer-pile.webp`,
     width: 889,
     height: 1271,
-    alt: "Unwanted appliances awaiting removal",
+    alt: "Washer, refrigerator panels and other discarded appliances stacked beside a dumpster",
     position: "50% 55%",
   },
   dumpster: {

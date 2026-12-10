@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
     const h = pageHead({
       title: `Same-Day Junk Removal Naples, FL | ${business.name}`,
       description:
-        "Need junk removed in Naples, FL? SWFL Service Solutions offers junk hauling, appliance removal and property cleanouts. Text a photo for a free quote.",
+        "Need junk removal in Naples, FL? We haul away furniture, appliances, debris and unwanted clutter. Text a photo for a free quote. Same-day pickup available.",
       path: "/",
     });
     return {
@@ -99,27 +99,27 @@ const steps = [
 const differentiators = [
   {
     title: "Locally Owned & Operated",
-    text: "Born and raised in Naples, we understand the community we serve.",
+    text: "Founded by Naples native Jovanie Hall, who knows the community we serve.",
   },
   {
     title: "Licensed & Insured",
     text: "Professional junk removal with added peace of mind.",
   },
   {
-    title: "Free Quotes",
-    text: "Know what to expect before scheduling your pickup.",
+    title: "Free Photo Quotes",
+    text: "Text photos and your location to know what to expect before scheduling.",
   },
   {
     title: "Honest Pricing",
-    text: "Straightforward estimates and clear communication.",
+    text: "Straightforward quotes and clear communication.",
   },
   {
-    title: "Quality Work",
-    text: "We take pride in getting the job done right.",
+    title: "Careful With Your Property",
+    text: "We take care when carrying and loading your items.",
   },
   {
     title: "Full-Service Removal",
-    text: "We handle the lifting, loading, and hauling for you.",
+    text: "We handle the lifting, loading and hauling for you.",
   },
 ];
 
@@ -169,7 +169,7 @@ function Hero() {
                 aria-hidden
                 className="h-1.5 w-1.5 rounded-full bg-accent-soft"
               />
-              Naples, FL &amp; Surrounding Communities
+              Locally Owned in Naples, FL
             </span>
           </Reveal>
           <Reveal delay={80}>
@@ -177,19 +177,20 @@ function Hero() {
               Same-Day Junk Removal &amp; Hauling in Naples, FL
             </h1>
             <p className="mt-4 font-display text-xl font-medium text-accent-soft sm:text-2xl">
-              Fast Removal. Honest Pricing.
+              Fast Pickup. Honest Pricing. No Heavy Lifting.
             </p>
           </Reveal>
           <Reveal delay={160}>
-            <p className="mt-4 max-w-[34rem] text-base leading-[1.7] text-primary-foreground/85">
-              {business.name} provides professional junk removal, debris
-              hauling, and property cleanouts throughout Naples and Southwest
-              Florida. Simply text us a photo for a free quote and ask about
-              same-day pickup availability.
+            <p className="mt-4 max-w-[34rem] text-base leading-[1.7] text-primary-foreground/85 lg:leading-[1.6]">
+              {business.name} helps homeowners and businesses throughout Naples
+              and Southwest Florida get rid of unwanted furniture, appliances,
+              debris, and clutter. From single-item pickups to full property
+              cleanouts, we handle the heavy lifting. Text us a photo for a free
+              quote and check today&apos;s availability.
             </p>
           </Reveal>
           <Reveal delay={200}>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-5">
               <SmsLink className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm">
                 <MessageSquareText className="h-4 w-4" strokeWidth={2.6} /> Text
                 Us a Photo
@@ -204,7 +205,7 @@ function Hero() {
             </div>
           </Reveal>
           <Reveal delay={240}>
-            <ul className="mt-6 grid max-w-md grid-cols-2 gap-x-6 gap-y-2.5">
+            <ul className="mt-6 grid max-w-md grid-cols-2 gap-x-6 gap-y-2.5 lg:mt-5 lg:gap-y-2">
               {heroTrust.map((label) => (
                 <li
                   key={label}
@@ -314,7 +315,8 @@ function ServicesSection() {
                       {s.card}
                     </p>
                     <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent">
-                      Learn More{" "}
+                      Learn More
+                      <span className="sr-only"> about {s.title}</span>{" "}
                       <ArrowRight
                         className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
                         strokeWidth={2.4}
@@ -363,7 +365,7 @@ function HowItWorks() {
         <Reveal className="mt-10 text-center">
           <SmsLink className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm">
             <MessageSquareText className="h-4 w-4" strokeWidth={2.6} /> Text Us
-            for a Free Quote
+            a Photo for a Free Quote
           </SmsLink>
         </Reveal>
       </div>
@@ -449,10 +451,11 @@ function WhyChooseUs() {
             Your Local Naples Junk Removal Company
           </h2>
           <p className="mt-4 text-base leading-relaxed text-primary-foreground/80">
-            Founded by Naples native {business.owner}, {business.name} provides
-            dependable junk removal for homeowners and businesses throughout
-            Southwest Florida. We take pride in honest pricing, quality work,
-            and treating every customer's property with care.{" "}
+            Founded by Naples native {business.owner}, {business.name} is a
+            locally owned junk removal company serving homeowners and businesses
+            throughout Naples and Southwest Florida. We focus on honest pricing,
+            clear communication, and careful handling of your property, and we
+            do the lifting, loading and hauling for you.{" "}
             <Link
               to="/about"
               className="font-semibold text-accent-soft hover:underline"
@@ -481,7 +484,7 @@ function WhyChooseUs() {
           <div className="mt-7">
             <SmsLink className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm">
               <MessageSquareText className="h-4 w-4" strokeWidth={2.6} /> Text
-              Us for a Free Quote
+              Us a Photo for a Free Quote
             </SmsLink>
           </div>
         </Reveal>
@@ -588,48 +591,44 @@ const areaList = `${business.serviceAreas.slice(0, -1).join(", ")}, and ${
 
 const faqs = [
   {
-    q: "What types of junk do you remove?",
-    a: "We remove unwanted furniture, appliances, household junk, debris, and other bulky items. We also provide full property cleanouts. Contact us if you're unsure whether we can remove a specific item.",
-  },
-  {
     q: "How much does junk removal cost in Naples, FL?",
-    a: "Junk removal pricing depends on the amount and type of material being removed, accessibility, and the scope of the project. SWFL Service Solutions offers free quotes so you can understand the cost before scheduling your pickup.",
+    a: "Pricing depends on the amount and type of items, how much labor is involved, how easy they are to access, and your location. Text us photos and your service location for a free quote before you schedule.",
   },
   {
-    q: "Do I need to move my junk outside?",
-    a: "Let us know where your items are located when you text us for a quote. We can discuss access and removal requirements so you're prepared for your scheduled pickup.",
+    q: "Do you offer same-day junk removal in Naples?",
+    a: "Yes, when scheduling and availability permit. Text us a photo of what you need removed, along with your location, and we'll let you know what is possible today.",
+  },
+  {
+    q: "What types of junk do you remove?",
+    a: "We remove unwanted furniture, appliances, household junk, debris and other bulky items from homes and businesses. For debris, construction materials, yard waste or unusual items, text us photos so we can confirm what we can take. Hazardous or regulated materials are not part of our standard service.",
   },
   {
     q: "Do you remove old furniture and appliances?",
-    a: "Yes. We remove unwanted couches, mattresses, tables, refrigerators, washers, dryers, and other bulky household items.",
+    a: "Yes. We remove couches, mattresses, dressers, tables, refrigerators, washers, dryers and other bulky household items. Appliances must be safely disconnected before removal, so tell us if yours is still connected.",
   },
   {
     q: "Do you offer full property cleanouts?",
-    a: "Yes. We provide property cleanouts for homes, garages, rental properties, and other spaces that need unwanted items removed.",
+    a: "Yes. We clear garages, homes, rental properties and storage spaces. Send photos of each area and tell us what stays and what goes.",
+  },
+  {
+    q: "Do I need to move my junk outside?",
+    a: "No. We do the lifting and carry items out from where they are. Let us know about stairs, elevators, gates or building rules so we can plan ahead.",
+  },
+  {
+    q: "How does a photo quote work?",
+    a: `Text ${business.phone} with photos of the items you want removed, your service location, and any access restrictions or scheduling requirements. We'll discuss pricing and pickup availability. Prefer to talk? You can call that number instead.`,
+  },
+  {
+    q: "What areas do you serve?",
+    a: `We are based in Naples and serve ${areaList}. Text us your location to confirm availability.`,
+  },
+  {
+    q: "How do I schedule a pickup?",
+    a: "After you text us photos and we agree on a quote, we'll arrange a convenient pickup time based on your needs and our availability.",
   },
   {
     q: "Are you licensed and insured?",
     a: "Yes. SWFL Service Solutions is a locally owned, licensed and insured junk removal business based in Naples, Florida.",
-  },
-  {
-    q: "What areas do you serve?",
-    a: `We serve ${areaList}, and surrounding Southwest Florida communities. Contact us to confirm availability in your area.`,
-  },
-  {
-    q: "How do I schedule junk removal?",
-    a: `Text us photos of what you need removed and your service location at ${business.phone}, or call that number. We'll discuss pricing and arrange a convenient pickup time.`,
-  },
-  {
-    q: "Do you offer same-day junk removal in Naples?",
-    a: "Yes, SWFL Service Solutions offers same-day junk removal in Naples and surrounding Southwest Florida communities when scheduling and availability permit. Text us a photo of what you need removed to check availability.",
-  },
-  {
-    q: "How do I get a junk removal quote?",
-    a: `Simply text photos of the items you need removed to ${business.phone}, along with your service location. We'll discuss your removal needs and provide a free quote.`,
-  },
-  {
-    q: "Can I call instead of texting?",
-    a: `Absolutely. Call ${business.phone} to discuss your junk removal needs and pickup availability.`,
   },
 ];
 
@@ -677,13 +676,12 @@ function FinalCTA() {
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-primary-foreground/85">
             From a single bulky item to a full property cleanout, we're ready to
-            help. Text us a photo for a free quote and ask about same-day pickup
-            availability.
+            help. Text us a photo and your location for a free quote.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <SmsLink className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm">
               <MessageSquareText className="h-4 w-4" strokeWidth={2.6} /> Text
-              Us a Photo
+              Us a Photo for a Free Quote
             </SmsLink>
             <a
               href={business.phoneHref}

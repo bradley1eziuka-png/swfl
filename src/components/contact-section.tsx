@@ -48,7 +48,7 @@ const quoteSteps = [
   },
   {
     title: "Send Us a Text",
-    text: "Include your photos and service location.",
+    text: "Include your photos, service location and any access or scheduling needs.",
   },
   {
     title: "Get Your Free Quote",

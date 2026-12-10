@@ -7,7 +7,7 @@ export const Route = createFileRoute("/terms")({
   head: () =>
     pageHead({
       title: `Terms of Service | ${business.name}`,
-      description: `Terms of Service for ${business.legalName}.`,
+      description: `Terms of Service for ${business.legalName}: how free quotes, scheduling and junk removal services work for customers in Naples and Southwest Florida.`,
       path: "/terms",
     }),
   component: Terms,

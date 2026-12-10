@@ -10,7 +10,7 @@ import { PhotoQuoteSection, QuoteButtons } from "@/components/sms-link";
 export const Route = createFileRoute("/service-areas/")({
   head: () =>
     pageHead({
-      title: `Junk Removal Service Areas in Southwest Florida | ${business.name}`,
+      title: `Southwest Florida Junk Removal Areas | ${business.name}`,
       description:
         "Naples-based junk removal serving Marco Island, Bonita Springs, Estero, Fort Myers and Cape Coral. Text a photo to SWFL Service Solutions for a free quote.",
       path: "/service-areas",

@@ -118,16 +118,20 @@ const areaData: Omit<Area, "index">[] = [
     ],
     info: [
       {
-        title: "Condos and vacation properties",
-        text: "Replacing furniture or appliances, or clearing a unit at the end of the season? Send photos, and if the building has move-out or elevator rules, tell us when you text.",
+        title: "Condo and vacation property cleanouts",
+        text: "Clearing a unit at the end of a season, between guests or before a sale? Send photos of each room and tell us what needs to go.",
       },
       {
-        title: "Serving Marco Island from Naples",
-        text: "We are based in Naples and travel to Marco Island. Send your photos and address so we can confirm scheduling and availability for your day.",
+        title: "Furniture and appliance removal",
+        text: "Replacing a sofa, bed, refrigerator or washer? We can haul away the old one. Text a photo of the item and where it is.",
       },
       {
-        title: "Items to mention up front",
-        text: "Let us know about stairs, long carries or limited parking at your property. It helps us quote accurately and arrive prepared.",
+        title: "Elevator, parking and building access",
+        text: "Condos and managed buildings often have rules about elevators, loading areas and parking. Tell us about any reservations, door or gate codes, and where we can park so we can plan the pickup.",
+      },
+      {
+        title: "Scheduling from Naples",
+        text: "We are based in Naples and serve Marco Island. Scheduling is confirmed based on your location and availability.",
       },
     ],
     faqs: [
@@ -171,16 +175,20 @@ const areaData: Omit<Area, "index">[] = [
     ],
     info: [
       {
-        title: "Close to our Naples base",
-        text: "Bonita Springs is the next community north of Naples along the Gulf coast, in Lee County. Text us your address and we'll confirm scheduling.",
+        title: "Residential junk removal",
+        text: "Household clutter, unwanted furniture and items left over from a move can all be hauled away. Text photos and your address for a free quote.",
       },
       {
-        title: "Appliance upgrades",
+        title: "Appliance replacement",
         text: "Replacing a refrigerator, washer or dryer? We can haul the old one away. Appliances must be safely disconnected before removal, so mention the appliance type, where it sits in the home, and any special requirements.",
       },
       {
-        title: "Yard and project debris",
+        title: "Household clutter and project debris",
         text: "Have leftover materials from a home project or yard work? Text a photo of the pile and tell us what it is made of so we can confirm what we can remove and quote it.",
+      },
+      {
+        title: "Close to our Naples base",
+        text: "Bonita Springs is the next community north of Naples, in Lee County. Scheduling is confirmed based on your location and availability.",
       },
     ],
     faqs: [
@@ -225,16 +233,20 @@ const areaData: Omit<Area, "index">[] = [
     ],
     info: [
       {
-        title: "Move-outs and seasonal turnover",
+        title: "Moving and rental property cleanouts",
         text: "Clearing out a home or rental before a sale, a new tenant or a move? Tell us which rooms or areas need to be emptied and send photos.",
+      },
+      {
+        title: "Garage cleanouts",
+        text: "Has the garage become storage for everything? Send a photo of the space and tell us what stays, and we'll discuss a cleanout.",
+      },
+      {
+        title: "Larger removal projects",
+        text: "For a full garage or multiple rooms, photos of each area help us give you an accurate free quote and plan the right amount of time.",
       },
       {
         title: "Between Bonita Springs and Fort Myers",
         text: "Estero sits in Lee County between Bonita Springs and Fort Myers. We are based in Naples, and scheduling is confirmed based on your location and availability.",
-      },
-      {
-        title: "Larger jobs",
-        text: "For a full garage or multiple rooms, photos of each area help us give you an accurate free quote and plan the right amount of time.",
       },
     ],
     faqs: [
@@ -278,12 +290,16 @@ const areaData: Omit<Area, "index">[] = [
     ],
     info: [
       {
-        title: "Debris and bulk hauling",
+        title: "Residential and commercial junk removal",
+        text: "We remove unwanted items from homes and businesses. Tell us whether it's a home, a rental or a business space, and what needs to go.",
+      },
+      {
+        title: "Debris hauling",
         text: "Have leftover renovation material, yard waste or storm-damaged items? Text photos and describe what it's made of so we can confirm what we can remove.",
       },
       {
-        title: "Homes, rentals and businesses",
-        text: "Tell us whether it's a home, a rental or a business space when you text, along with what needs to go, so we can discuss the job.",
+        title: "Rental property cleanouts",
+        text: "Clearing a rental between tenants? Send photos of each area along with any access details, and we'll discuss the cleanout.",
       },
       {
         title: "Scheduling in Fort Myers",
@@ -298,6 +314,10 @@ const areaData: Omit<Area, "index">[] = [
       {
         q: "Can you remove construction or storm debris?",
         a: "It depends on the materials. Text us photos and a description so we can confirm what we can take, then we'll give you a free quote.",
+      },
+      {
+        q: "Do you remove junk from businesses in Fort Myers?",
+        a: "Yes. We remove unwanted items from homes and businesses. Text photos along with the location and any access requirements, and we'll discuss the job.",
       },
       {
         q: "Do you clear out rental properties?",
@@ -335,8 +355,12 @@ const areaData: Omit<Area, "index">[] = [
         text: "Have old patio furniture, a hot tub or other bulky outdoor items? Text photos so we can confirm what we can remove.",
       },
       {
-        title: "General hauling",
-        text: "If it doesn't fit neatly into one category, our general hauling service covers odd, bulky or mixed loads. Describe it and we'll let you know.",
+        title: "Furniture removal",
+        text: "Replacing patio or indoor furniture? Text photos of the pieces, how many there are, and any stairs or tight access.",
+      },
+      {
+        title: "General hauling and property cleanouts",
+        text: "For awkward items, mixed loads, or a full garage or property cleanout, text photos and we'll discuss it.",
       },
       {
         title: "Scheduling in Cape Coral",

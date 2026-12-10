@@ -10,8 +10,8 @@ import { PageHero } from "./how-it-works";
 export const Route = createFileRoute("/services/")({
   head: () =>
     pageHead({
-      title: `Junk Removal Services in Naples & Southwest Florida | ${business.name}`,
-      description: `Junk removal, debris removal, appliance removal, property cleanouts, furniture removal and general hauling from ${business.name} in Naples and Southwest Florida.`,
+      title: `Junk Removal Services in Naples, FL | ${business.name}`,
+      description: `Junk removal, debris, appliance and furniture removal, property cleanouts and bulky item hauling in Naples and Southwest Florida. Text a photo for a free quote.`,
       path: "/services",
     }),
   component: ServicesIndex,
@@ -47,9 +47,9 @@ function ServicesIndex() {
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <h3 className="font-display text-lg font-bold text-foreground">
+                    <h2 className="font-display text-lg font-bold text-foreground">
                       {s.title}
-                    </h3>
+                    </h2>
                     <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted-foreground">
                       {s.short}
                     </p>

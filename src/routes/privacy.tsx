@@ -7,7 +7,7 @@ export const Route = createFileRoute("/privacy")({
   head: () =>
     pageHead({
       title: `Privacy Policy | ${business.name}`,
-      description: `Privacy Policy for ${business.legalName}.`,
+      description: `Privacy Policy for ${business.legalName}: what information we receive when you text, call or email us for a junk removal quote, and how we use it.`,
       path: "/privacy",
     }),
   component: Privacy,

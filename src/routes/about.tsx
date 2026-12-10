@@ -6,6 +6,9 @@ import {
   ClipboardCheck,
   MapPin,
   Truck,
+  Handshake,
+  PackageCheck,
+  MessageSquareText,
 } from "lucide-react";
 import { business } from "@/lib/business";
 import { images } from "@/lib/images";
@@ -18,7 +21,7 @@ export const Route = createFileRoute("/about")({
   head: () =>
     pageHead({
       title: `About ${business.name} | Naples Junk Removal`,
-      description: `Meet ${business.name}, a locally owned, licensed and insured junk removal company founded by Naples native ${business.owner} and serving Southwest Florida.`,
+      description: `Meet ${business.name}, a locally owned junk removal company founded by Naples native ${business.owner}. Honest pricing and free photo quotes in Southwest Florida.`,
       path: "/about",
     }),
   component: About,
@@ -38,7 +41,22 @@ const perks = [
   {
     icon: ClipboardCheck,
     title: "Free Quotes",
-    text: "Know what to expect before moving forward with your removal project.",
+    text: "Text photos and your location to know what to expect before moving forward with your removal project.",
+  },
+  {
+    icon: Handshake,
+    title: "Honest Pricing",
+    text: "Straightforward quotes and clear answers about what affects the price.",
+  },
+  {
+    icon: PackageCheck,
+    title: "Careful With Your Property",
+    text: "We take care when lifting, carrying and loading your items.",
+  },
+  {
+    icon: MessageSquareText,
+    title: "Easy, Professional Communication",
+    text: "Quotes, questions and scheduling are handled by text or phone, whichever you prefer.",
   },
 ];
 
@@ -76,8 +94,8 @@ function About() {
             <div className="mt-4 space-y-4 text-base leading-relaxed text-muted-foreground">
               <p>
                 {business.name} was founded by {business.owner}, a Naples native
-                who saw a need for reliable, affordable, and professional junk
-                removal throughout Southwest Florida.
+                who saw a need for reliable, professional junk removal
+                throughout Southwest Florida.
               </p>
               <p>
                 Having grown up in Naples, {business.ownerFirstName} understands
@@ -88,13 +106,31 @@ function About() {
               <p>
                 As a locally owned, licensed, and insured business,{" "}
                 {business.name} takes pride in hard work, honest pricing, and
-                exceptional customer service. Whether you need a single item
+                clear communication. We do the lifting, loading and hauling, and
+                we treat your property with care. Whether you need a single item
                 removed or an entire property cleaned out, we're here to help.
               </p>
             </div>
+            <p className="mt-5 text-sm text-muted-foreground">
+              Explore our{" "}
+              <Link
+                to="/services"
+                className="font-semibold text-accent hover:underline"
+              >
+                junk removal services
+              </Link>{" "}
+              or see the{" "}
+              <Link
+                to="/service-areas"
+                className="font-semibold text-accent hover:underline"
+              >
+                Southwest Florida communities we serve
+              </Link>
+              .
+            </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <SmsLink className="btn-accent inline-flex items-center gap-2 px-6 py-3.5 text-sm">
-                Text Us for a Free Quote{" "}
+                Text Us a Photo for a Free Quote{" "}
                 <ArrowRight className="h-4 w-4" strokeWidth={2.6} />
               </SmsLink>
               <a
