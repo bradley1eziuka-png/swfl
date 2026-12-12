@@ -191,7 +191,17 @@ export function Footer() {
           <p>
             © {year} {business.legalName}. All rights reserved.
           </p>
-          <p>Licensed & insured · Locally owned in Naples, FL</p>
+          <p>
+            Licensed & insured · Locally owned in Naples, FL ·{" "}
+            <a
+              href="https://getarclo.com"
+              target="_blank"
+              rel="noopener"
+              className="underline-offset-4 transition-colors hover:text-primary-foreground hover:underline"
+            >
+              Website by Arclo
+            </a>
+          </p>
         </div>
       </div>
     </footer>
