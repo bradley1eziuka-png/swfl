@@ -65,6 +65,9 @@ export function HeroRating() {
       className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-primary-foreground"
       aria-label={`${average} out of 5 stars on Google, ${googleRating.count} ${reviewWord.toLowerCase()}`}
     >
+      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white">
+        <GoogleLogo className="h-3.5 w-3.5" />
+      </span>
       <Stars className="h-4 w-4" />
       <span>
         {average} Stars on Google · {googleRating.count} {reviewWord}
